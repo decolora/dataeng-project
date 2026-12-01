@@ -76,10 +76,21 @@ if not VEHICLE_IDS:
 # Print a unique RunID for this run of the publisher.
 RUN_ID = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
 
+# Format the service key to be 1 character
+def format_service_key(service_key):
+    if service_key is None:
+        return None
+    s = str(service_key).strip()
+    if not s or s.lower() in ("none", "null", "nan"):
+        return None
+    return s[0]
+
+
 # Column names and data types for type conversion
 COLUMNS = {
     "vehicle_number": int, "leave_time": int, "train": int,
-    "route_number": int, "direction": int, "service_key": str,
+    "route_number": int, "direction": int,
+    "service_key": format_service_key,
     "trip_number": int, "stop_time": int, "arrive_time": int,
     "dwell": int, "location_id": int, "door": int,
     "lift": int, "ons": int, "offs": int, "estimated_load": int,

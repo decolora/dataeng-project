@@ -334,8 +334,9 @@ def data_transformation(record):
 
     record["trip_id"] = record.pop("EVENT_NO_TRIP", None)
     record["vehicle_id"] = record.pop("VEHICLE_ID", None)
-    record["longitude"] = record.pop("GPS_LONGITUDE", None)
     record["latitude"] = record.pop("GPS_LATITUDE", None)
+    record["longitude"] = record.pop("GPS_LONGITUDE", None)
+    record["meters"] = record.pop("METERS", None)
 
 
 # Loads database credentials from a .env file
